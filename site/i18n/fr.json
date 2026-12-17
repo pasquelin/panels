@@ -9,7 +9,7 @@
   },
   "head": {
     "title": "@pasquelin/panels — Le châssis sous votre outil",
-    "description": "Des rails d'icônes sur les bords, des zones redimensionnables autour d'un centre qui est le vôtre, et une disposition qui survit au rechargement. Sans rendu en dessous, repeignable au-dessus.",
+    "description": "Rails d'icônes sur les bords, zones redimensionnables autour de votre centre, disposition qui survit au rechargement. Sans rendu dessous, repeignable dessus.",
     "ogDescription": "En direct. Faites glisser les gouttières entre les surfaces, cliquez une icône du rail, redimensionnez la fenêtre."
   },
   "nav": {
@@ -67,21 +67,22 @@
     "note": "MIT · par alban.pasquelin · le châssis de cette page est la bibliothèque elle-même",
     "changelog": "Journal des changements",
     "licence": "Licence",
-    "notices": "Mentions tierces"
+    "notices": "Mentions tierces",
+    "authorHref": "https://www.pasquelin.com/fr/"
   },
   "cards": {
     "title0": "Minimal",
     "what0": "Le plus petit châssis qui fonctionne. Deux colonnes, une bande, un centre — et un en-tête à vous qui le pilote.",
-    "tip0": "Deux panneaux qui partagent une zone et une moitié prennent leur tour ; le rail bascule entre eux. Donnez-lui la moitié secondaire pour l’empiler sous le premier. Ici, les icônes du rail se déplacent aussi d’une moitié à l’autre.",
+    "tip0": "Deux panneaux qui partagent une zone et une moitié prennent leur tour ; le rail bascule entre eux. Donnez-lui la moitié secondaire pour l’empiler sous le premier. Ici, les icônes du rail se déplacent aussi d’une moitié à l’autre.",
     "title1": "React Router",
     "what1": "Le centre est une route. Naviguer change le milieu et rien d’autre — les colonnes gardent leur largeur, les panneaux ouverts le restent.",
     "tip1": "Déclarez les panneaux dans la route de mise en page, au-dessus de la route enfant. Déclarés par page, ils seraient démontés à chaque navigation et perdraient ce qu’ils tenaient.",
     "title2": "Onglets de documents",
     "what2": "Le centre porte des documents sur Dockview — des onglets qu’on déplace et qu’on partage — pendant que les panneaux restent sur les bords.",
-    "tip2": "Importez-le depuis l’entrée dockview : son poids ne pèse alors que sur les projets qui veulent des onglets. Un panneau n’entre jamais au centre — un document a un nom, un panneau a une icône.",
+    "tip2": "Importez-le depuis l’entrée dockview : son poids ne pèse alors que sur les projets qui veulent des onglets. Un panneau n’entre jamais au centre — un document a un nom, un panneau a une icône.",
     "title3": "Repeint",
     "what3": "Le même châssis sous quatre palettes. Couleurs, rayon, largeur du rail, hauteur d’en-tête — tout est une propriété personnalisée.",
-    "tip3": "Posez le jeton d’accent sur n’importe quel ancêtre et le châssis prend votre identité au lieu d’imposer la sienne. Besoin d’aller plus loin ? Chaque pièce est exportée et remplaçable seule."
+    "tip3": "Posez le jeton d’accent sur n’importe quel ancêtre et le châssis prend votre identité au lieu d’imposer la sienne. Besoin d’aller plus loin ? Chaque pièce est exportée et remplaçable seule."
   },
   "api5": {
     "name0": "Déclarer",

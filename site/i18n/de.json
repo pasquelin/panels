@@ -9,7 +9,7 @@
   },
   "head": {
     "title": "@pasquelin/panels — Das Gerüst unter Ihrem Werkzeug",
-    "description": "Icon-Leisten an den Rändern, größenveränderbare Zonen um eine Mitte, die Ihnen gehört, und ein Layout, das ein Neuladen übersteht. Ohne Rendering darunter, frei umfärbbar darüber.",
+    "description": "Icon-Leisten an den Rändern, anpassbare Zonen um Ihre eigene Mitte und ein Layout, das ein Neuladen übersteht. Ohne Rendering darunter, umfärbbar darüber.",
     "ogDescription": "Live. Ziehen Sie an den Fugen zwischen den Flächen, klicken Sie ein Leistensymbol an, ändern Sie die Fenstergröße."
   },
   "nav": {
@@ -67,7 +67,8 @@
     "note": "MIT · von alban.pasquelin · das Gerüst dieser Seite ist die Bibliothek selbst",
     "changelog": "Änderungen",
     "licence": "Lizenz",
-    "notices": "Hinweise Dritter"
+    "notices": "Hinweise Dritter",
+    "authorHref": "https://www.pasquelin.com/en/"
   },
   "cards": {
     "title0": "Minimal",

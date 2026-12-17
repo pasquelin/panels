@@ -67,7 +67,8 @@
     "note": "MIT · built by alban.pasquelin · the chassis on this page is the library itself",
     "changelog": "Changelog",
     "licence": "Licence",
-    "notices": "Third-party notices"
+    "notices": "Third-party notices",
+    "authorHref": "https://www.pasquelin.com/en/"
   },
   "cards": {
     "title0": "Minimal",

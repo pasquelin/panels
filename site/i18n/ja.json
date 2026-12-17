@@ -67,7 +67,8 @@
     "note": "MIT · 作 alban.pasquelin · このページの骨組みはライブラリそのものです",
     "changelog": "変更履歴",
     "licence": "ライセンス",
-    "notices": "サードパーティ表示"
+    "notices": "サードパーティ表示",
+    "authorHref": "https://www.pasquelin.com/en/"
   },
   "cards": {
     "title0": "最小構成",

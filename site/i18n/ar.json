@@ -68,7 +68,8 @@
     "note": "رخصة MIT · من إعداد alban.pasquelin · الهيكل في هذه الصفحة هو المكتبة نفسها",
     "changelog": "سجل التغييرات",
     "licence": "الرخصة",
-    "notices": "إشعارات الأطراف الثالثة"
+    "notices": "إشعارات الأطراف الثالثة",
+    "authorHref": "https://www.pasquelin.com/en/"
   },
   "cards": {
     "title0": "الحد الأدنى",

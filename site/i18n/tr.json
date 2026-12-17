@@ -9,7 +9,7 @@
   },
   "head": {
     "title": "@pasquelin/panels — Aracınızın altındaki iskelet",
-    "description": "Kenarlarda simge rayları, tamamen size ait bir merkezin çevresinde yeniden boyutlandırılabilir bölgeler ve sayfa yenilense de kaybolmayan bir yerleşim. Altta görselleştirme yok, üstte istediğiniz gibi boyanabilir.",
+    "description": "Kenarlarda simge rayları, size ait merkezin çevresinde boyutlanabilir bölgeler, yenilemede kaybolmayan yerleşim. Altta görselleştirme yok, üstte boyanabilir.",
     "ogDescription": "Canlı çalışıyor. Yüzeyler arasındaki boşlukları sürükleyin, raydaki bir simgeye tıklayın ya da pencereyi yeniden boyutlandırın."
   },
   "nav": {
@@ -67,7 +67,8 @@
     "note": "MIT · alban.pasquelin tarafından · bu sayfadaki iskelet kütüphanenin kendisidir",
     "changelog": "Değişiklikler",
     "licence": "Lisans",
-    "notices": "Üçüncü taraf bildirimleri"
+    "notices": "Üçüncü taraf bildirimleri",
+    "authorHref": "https://www.pasquelin.com/en/"
   },
   "cards": {
     "title0": "En küçük",
