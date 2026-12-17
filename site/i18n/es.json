@@ -9,8 +9,9 @@
   },
   "head": {
     "title": "@pasquelin/panels — El chasis bajo tu herramienta",
-    "description": "Raíles de iconos en los bordes, zonas redimensionables en torno a tu centro y un diseño que sobrevive a una recarga. Sin render debajo, repintable encima.",
-    "ogDescription": "En vivo. Arrastra las separaciones entre superficies, pulsa un icono del raíl, cambia el tamaño de la ventana."
+    "description": "Raíles de iconos en los bordes, zonas redimensionables en torno a tu centro y una disposición que sobrevive a una recarga. Sin render debajo, repintable encima.",
+    "ogDescription": "En vivo. Arrastra las separaciones entre superficies, pulsa un icono del raíl, cambia el tamaño de la ventana.",
+    "ogImageAlt": "La página de inicio de panels: el titular «The chassis under your tool» sobre una disposición en vivo con raíles de iconos, paneles Search y Notes y un centro libre."
   },
   "nav": {
     "overview": "Resumen",

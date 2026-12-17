@@ -10,7 +10,8 @@
   "head": {
     "title": "@pasquelin/panels — Das Gerüst unter Ihrem Werkzeug",
     "description": "Icon-Leisten an den Rändern, anpassbare Zonen um Ihre eigene Mitte und ein Layout, das ein Neuladen übersteht. Ohne Rendering darunter, umfärbbar darüber.",
-    "ogDescription": "Live. Ziehen Sie an den Fugen zwischen den Flächen, klicken Sie ein Leistensymbol an, ändern Sie die Fenstergröße."
+    "ogDescription": "Live. Ziehen Sie an den Fugen zwischen den Flächen, klicken Sie ein Leistensymbol an, ändern Sie die Fenstergröße.",
+    "ogImageAlt": "Die Startseite von panels: die Überschrift „The chassis under your tool“ über einem Live-Layout mit Icon-Leisten, den Panels Search und Notes und einer freien Mitte."
   },
   "nav": {
     "overview": "Überblick",

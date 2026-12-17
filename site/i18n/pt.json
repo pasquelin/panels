@@ -10,7 +10,8 @@
   "head": {
     "title": "@pasquelin/panels — O chassi sob a sua ferramenta",
     "description": "Trilhos de ícones nas bordas, zonas redimensionáveis em volta do seu centro e um layout que sobrevive ao recarregar. Sem render embaixo, repintável em cima.",
-    "ogDescription": "Ao vivo. Arraste as divisões entre as superfícies, clique num ícone do trilho, redimensione a janela."
+    "ogDescription": "Ao vivo. Arraste as divisões entre as superfícies, clique num ícone do trilho, redimensione a janela.",
+    "ogImageAlt": "A página inicial do panels: o título “The chassis under your tool” sobre um layout ao vivo com trilhos de ícones, painéis Search e Notes e um centro livre."
   },
   "nav": {
     "overview": "Visão geral",

@@ -9,8 +9,9 @@
   },
   "head": {
     "title": "@pasquelin/panels — Aracınızın altındaki iskelet",
-    "description": "Kenarlarda simge rayları, size ait merkezin çevresinde boyutlanabilir bölgeler, yenilemede kaybolmayan yerleşim. Altta görselleştirme yok, üstte boyanabilir.",
-    "ogDescription": "Canlı çalışıyor. Yüzeyler arasındaki boşlukları sürükleyin, raydaki bir simgeye tıklayın ya da pencereyi yeniden boyutlandırın."
+    "description": "Kenarlarda simge rayları, size ait merkezin çevresinde boyutlandırılabilir bölgeler, yenilemede kalan yerleşim. Altta görselleştirme yok, üstte boyanabilir.",
+    "ogDescription": "Canlı çalışıyor. Yüzeyler arasındaki boşlukları sürükleyin, raydaki bir simgeye tıklayın ya da pencereyi yeniden boyutlandırın.",
+    "ogImageAlt": "panels ana sayfası: canlı bir yerleşimin üstünde “The chassis under your tool” başlığı; simge rayları, Search ve Notes panelleri ve boş bir merkez."
   },
   "nav": {
     "overview": "Genel bakış",
