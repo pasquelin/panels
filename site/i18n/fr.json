@@ -10,7 +10,8 @@
   "head": {
     "title": "@pasquelin/panels — Le châssis sous votre outil",
     "description": "Rails d'icônes sur les bords, zones redimensionnables autour de votre centre, disposition qui survit au rechargement. Sans rendu dessous, repeignable dessus.",
-    "ogDescription": "En direct. Faites glisser les gouttières entre les surfaces, cliquez une icône du rail, redimensionnez la fenêtre."
+    "ogDescription": "En direct. Faites glisser les gouttières entre les surfaces, cliquez une icône du rail, redimensionnez la fenêtre.",
+    "ogImageAlt": "La page d'accueil de panels : le titre « The chassis under your tool » au-dessus d'une disposition en direct, avec rails d'icônes, panneaux Search et Notes et un centre libre."
   },
   "nav": {
     "overview": "Aperçu",

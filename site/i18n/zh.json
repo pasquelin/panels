@@ -10,7 +10,8 @@
   "head": {
     "title": "@pasquelin/panels — 工具之下的 骨架 。",
     "description": "边缘是图标导轨，中间是你自己的区域，四周是可调节大小的面板；刷新页面后布局依然还在。底层无渲染，上层可随意重绘。",
-    "ogDescription": "这是实时的。拖动面板之间的缝隙，点击导轨图标，或调整窗口大小。"
+    "ogDescription": "这是实时的。拖动面板之间的缝隙，点击导轨图标，或调整窗口大小。",
+    "ogImageAlt": "panels 首页：标题“The chassis under your tool”下方是一个实时布局，带图标栏、Search 和 Notes 面板以及空出的中央区域。"
   },
   "nav": {
     "overview": "概览",

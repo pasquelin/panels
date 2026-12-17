@@ -10,7 +10,8 @@
   "head": {
     "title": "@pasquelin/panels — Bộ khung bên dưới công cụ của bạn",
     "description": "Thanh biểu tượng ở hai bên, các vùng đổi cỡ quanh khu trung tâm của bạn, bố cục còn nguyên khi tải lại. Bên dưới không dựng giao diện, bên trên tha hồ sơn lại.",
-    "ogDescription": "Đang chạy thật. Hãy kéo khe giữa các mặt phẳng, bấm một biểu tượng trên thanh, hoặc đổi kích thước cửa sổ."
+    "ogDescription": "Đang chạy thật. Hãy kéo khe giữa các mặt phẳng, bấm một biểu tượng trên thanh, hoặc đổi kích thước cửa sổ.",
+    "ogImageAlt": "Trang chủ panels: tiêu đề “The chassis under your tool” phía trên một bố cục trực tiếp với các thanh biểu tượng, bảng Search và Notes và một vùng giữa trống."
   },
   "nav": {
     "overview": "Tổng quan",

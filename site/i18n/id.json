@@ -9,8 +9,9 @@
   },
   "head": {
     "title": "@pasquelin/panels — Rangka di bawah perkakas Anda",
-    "description": "Rel ikon di tepi, zona yang bisa diubah ukurannya di sekitar pusat Anda, tata letak yang bertahan saat dimuat ulang. Tanpa render di bawah, bisa dicat ulang.",
-    "ogDescription": "Ini hidup. Seret celah di antara permukaan, klik ikon pada rel, atau ubah ukuran jendela."
+    "description": "Rel ikon di tepi, zona berukuran fleksibel di sekitar pusat Anda, tata letak yang bertahan saat dimuat ulang. Tanpa render di bawah, bisa dicat ulang di atas.",
+    "ogDescription": "Ini hidup. Seret celah di antara permukaan, klik ikon pada rel, atau ubah ukuran jendela.",
+    "ogImageAlt": "Beranda panels: judul “The chassis under your tool” di atas tata letak langsung dengan rel ikon, panel Search dan Notes, serta pusat yang bebas."
   },
   "nav": {
     "overview": "Ringkasan",

@@ -10,7 +10,8 @@
   "head": {
     "title": "@pasquelin/panels — The chassis under your tool",
     "description": "Icon rails on the edges, resizable zones around a centre that is yours, and a layout that survives a reload. Headless underneath, repaintable on top.",
-    "ogDescription": "Live. Drag the gutters between the surfaces, click a rail icon, resize the window."
+    "ogDescription": "Live. Drag the gutters between the surfaces, click a rail icon, resize the window.",
+    "ogImageAlt": "The panels home page: the headline “The chassis under your tool” above a live layout with icon rails, Search and Notes panels and a free centre."
   },
   "nav": {
     "overview": "Overview",
