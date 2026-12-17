@@ -9,7 +9,7 @@
   },
   "head": {
     "title": "@pasquelin/panels — El chasis bajo tu herramienta",
-    "description": "Raíles de iconos en los bordes, zonas redimensionables alrededor de un centro que es tuyo, y una disposición que sobrevive a una recarga. Sin renderizado por debajo, repintable por encima.",
+    "description": "Raíles de iconos en los bordes, zonas redimensionables en torno a tu centro y un diseño que sobrevive a una recarga. Sin render debajo, repintable encima.",
     "ogDescription": "En vivo. Arrastra las separaciones entre superficies, pulsa un icono del raíl, cambia el tamaño de la ventana."
   },
   "nav": {
@@ -67,7 +67,8 @@
     "note": "MIT · por alban.pasquelin · el chasis de esta página es la propia biblioteca",
     "changelog": "Cambios",
     "licence": "Licencia",
-    "notices": "Avisos de terceros"
+    "notices": "Avisos de terceros",
+    "authorHref": "https://www.pasquelin.com/en/"
   },
   "cards": {
     "title0": "Mínimo",

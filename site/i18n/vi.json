@@ -9,7 +9,7 @@
   },
   "head": {
     "title": "@pasquelin/panels — Bộ khung bên dưới công cụ của bạn",
-    "description": "Thanh biểu tượng ở hai bên, các vùng thay đổi được kích thước bao quanh một khu vực trung tâm hoàn toàn thuộc về bạn, và bố cục vẫn còn nguyên sau khi tải lại trang. Bên dưới không dựng giao diện, bên trên tha hồ sơn lại.",
+    "description": "Thanh biểu tượng ở hai bên, các vùng đổi cỡ quanh khu trung tâm của bạn, bố cục còn nguyên khi tải lại. Bên dưới không dựng giao diện, bên trên tha hồ sơn lại.",
     "ogDescription": "Đang chạy thật. Hãy kéo khe giữa các mặt phẳng, bấm một biểu tượng trên thanh, hoặc đổi kích thước cửa sổ."
   },
   "nav": {
@@ -67,7 +67,8 @@
     "note": "MIT · thực hiện bởi alban.pasquelin · bộ khung của trang này chính là thư viện",
     "changelog": "Nhật ký thay đổi",
     "licence": "Giấy phép",
-    "notices": "Thông báo bên thứ ba"
+    "notices": "Thông báo bên thứ ba",
+    "authorHref": "https://www.pasquelin.com/en/"
   },
   "cards": {
     "title0": "Tối giản",

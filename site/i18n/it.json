@@ -9,7 +9,7 @@
   },
   "head": {
     "title": "@pasquelin/panels — Il telaio sotto il tuo strumento",
-    "description": "Barre di icone sui bordi, zone ridimensionabili attorno a un centro che è tuo, e una disposizione che sopravvive a un ricaricamento. Senza rendering sotto, ridipingibile sopra.",
+    "description": "Barre di icone sui bordi, zone ridimensionabili attorno al tuo centro e un layout che sopravvive al ricaricamento. Senza rendering sotto, ridipingibile sopra.",
     "ogDescription": "È dal vivo. Trascina gli spazi tra le superfici, premi un’icona della barra, ridimensiona la finestra."
   },
   "nav": {
@@ -67,7 +67,8 @@
     "note": "MIT · di alban.pasquelin · il telaio di questa pagina è la libreria stessa",
     "changelog": "Modifiche",
     "licence": "Licenza",
-    "notices": "Note di terzi"
+    "notices": "Note di terzi",
+    "authorHref": "https://www.pasquelin.com/en/"
   },
   "cards": {
     "title0": "Minimo",

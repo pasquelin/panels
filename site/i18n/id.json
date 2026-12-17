@@ -9,7 +9,7 @@
   },
   "head": {
     "title": "@pasquelin/panels — Rangka di bawah perkakas Anda",
-    "description": "Rel ikon di tepi, zona yang bisa diubah ukurannya mengelilingi pusat yang sepenuhnya milik Anda, dan tata letak yang bertahan setelah halaman dimuat ulang. Tanpa render di bawah, bebas dicat ulang di atas.",
+    "description": "Rel ikon di tepi, zona yang bisa diubah ukurannya di sekitar pusat Anda, tata letak yang bertahan saat dimuat ulang. Tanpa render di bawah, bisa dicat ulang.",
     "ogDescription": "Ini hidup. Seret celah di antara permukaan, klik ikon pada rel, atau ubah ukuran jendela."
   },
   "nav": {
@@ -67,7 +67,8 @@
     "note": "MIT · oleh alban.pasquelin · rangka di halaman ini adalah pustakanya sendiri",
     "changelog": "Riwayat perubahan",
     "licence": "Lisensi",
-    "notices": "Pemberitahuan pihak ketiga"
+    "notices": "Pemberitahuan pihak ketiga",
+    "authorHref": "https://www.pasquelin.com/en/"
   },
   "cards": {
     "title0": "Minimal",

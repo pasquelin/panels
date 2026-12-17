@@ -2,6 +2,12 @@
   "name": "@pasquelin/panels",
   "repo": "pasquelin/panels",
   "author": "Alban Pasquelin",
+  "person": {
+    "@id": "https://www.pasquelin.com/#person",
+    "name": "Alban Pasquelin",
+    "url": "https://www.pasquelin.com/fr/",
+    "sameAs": ["https://github.com/pasquelin", "https://www.linkedin.com/in/alban-pasquelin/"]
+  },
   "license": "https://opensource.org/licenses/MIT",
 
   "site": {
@@ -12,7 +18,9 @@
       "programmingLanguage": "TypeScript",
       "runtimePlatform": "React 19"
     },
+    "ogImage": { "path": "assets/social.png", "width": 1200, "height": 630, "type": "image/png" },
     "copy": ["tokens.css", "styles.css", "hud.js", "assets"],
+    "fromRoot": ["llms.txt", "llms-full.txt"],
     "optional": [],
     "examples": [{ "from": "examples/dist", "to": "examples" }]
   },

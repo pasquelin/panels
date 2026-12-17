@@ -9,7 +9,7 @@
   },
   "head": {
     "title": "@pasquelin/panels — O chassi sob a sua ferramenta",
-    "description": "Trilhos de ícones nas bordas, zonas redimensionáveis em volta de um centro que é seu, e um layout que sobrevive a um recarregamento. Sem renderização por baixo, repintável por cima.",
+    "description": "Trilhos de ícones nas bordas, zonas redimensionáveis em volta do seu centro e um layout que sobrevive ao recarregar. Sem render embaixo, repintável em cima.",
     "ogDescription": "Ao vivo. Arraste as divisões entre as superfícies, clique num ícone do trilho, redimensione a janela."
   },
   "nav": {
@@ -67,7 +67,8 @@
     "note": "MIT · por alban.pasquelin · o chassi desta página é a própria biblioteca",
     "changelog": "Alterações",
     "licence": "Licença",
-    "notices": "Avisos de terceiros"
+    "notices": "Avisos de terceiros",
+    "authorHref": "https://www.pasquelin.com/en/"
   },
   "cards": {
     "title0": "Mínimo",
