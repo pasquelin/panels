@@ -1,8 +1,35 @@
 import { resolve } from 'node:path'
 import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
+import { defineConfig, type Plugin } from 'vite'
 
 const here = import.meta.dirname
+
+/**
+ * Mesure d'audience des démos publiées : la même balise que la vitrine (`site/template.html`),
+ * bandeau de consentement compris. Au build seulement : ni le dev local, ni la source des
+ * exemples, que des lecteurs recopient, ne doivent alimenter ces statistiques.
+ *
+ * `hero` en est exclue : la vitrine l'encadre et compte déjà la visite. Une balise de plus
+ * y afficherait un second bandeau et doublerait chaque page vue.
+ */
+const audience: Plugin = {
+  name: 'panels-examples-audience',
+  apply: 'build',
+  transformIndexHtml: (_html, { path }) =>
+    path.startsWith('/hero/')
+      ? []
+      : [
+          {
+            tag: 'script',
+            attrs: {
+              defer: true,
+              src: 'https://www.pasquelin.com/shared/consent.v1.js',
+              'data-ga': 'G-SZ5H3MS3D4',
+            },
+            injectTo: 'head',
+          },
+        ],
+}
 
 /**
  * Les cinq démos, bâties comme un site multipages.
@@ -19,7 +46,7 @@ export default defineConfig(({ command }) => ({
   // GitHub Pages sert un site de projet sous le nom du dépôt, et les démos sous `examples/`.
   // Lu depuis la config plutôt qu'écrit ici, un `pnpm dev` sert toujours depuis la racine.
   base: command === 'build' ? '/panels/examples/' : '/',
-  plugins: [react()],
+  plugins: [react(), audience],
   // La source, pas le build : un exemple est aussi la façon dont la librairie se développe,
   // et un `dist` entre les deux impose un build avant de voir le moindre changement.
   resolve: {
