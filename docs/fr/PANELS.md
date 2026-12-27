@@ -32,6 +32,7 @@ zone qu'il a nommée.
 | `actions` | non | Rendues sur la ligne de titre du panneau, à côté de son nom |
 | `opens` | non | La taille que ce panneau demande quand il mène sa zone |
 | `solo` | non | Prend la zone entière. `primary` seulement |
+| `fixed` | non | Garde sa place : ni déplacé ni fermé, seulement réduit |
 
 ## Partager une moitié
 
@@ -78,6 +79,18 @@ bande). Un panneau qui a besoin de plus le dit :
 
 Une taille que le lecteur a traînée l'emporte toujours : une longueur que quelqu'un a choisie est
 une réponse sur la **colonne**, pas sur le panneau qui s'y trouvait.
+
+## `fixed`
+
+Un panneau `fixed` garde la place qu'il déclare. On ne peut pas le glisser, une place enregistrée
+plus tôt est ignorée, et son en-tête porte un bouton qui le **réduit** au lieu de le fermer. Son
+icône reste dans le rail : un clic l'ouvre ou le réduit.
+
+```tsx
+<Panel id="alertes" zone="left" title="Alertes" icon={<Cloche />} fixed>
+```
+
+Le libellé du bouton est `labels.collapsePanel`.
 
 ## `solo`
 
