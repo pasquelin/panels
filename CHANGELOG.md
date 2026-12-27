@@ -17,6 +17,13 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - **`onBeforeClose` on `<DockviewCenter>`.** Asked before the reader closes a tab, by its button,
   the middle click, or Delete and Backspace on it. `false`, or a promise of `false`, keeps the tab.
 
+### Changed
+
+- **`<DockviewCenter>` draws its tabs with Dockview's React tab.** Its close button is named "Close
+  tab", and a middle click closes the tab, whether or not a guard is given.
+- **The right half of the band never goes under 100 px**, wherever the divider was left.
+- **`PanelsLabels` has one more entry**, `collapsePanel`: a complete object of that type needs it.
+
 ## [0.4.1] — 2026-09-03
 
 ### Fixed

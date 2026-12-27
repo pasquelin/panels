@@ -83,7 +83,7 @@ column, not about the panel that happened to be in it.
 ## `fixed`
 
 A `fixed` panel keeps the place it declares. It cannot be dragged, a placement stored earlier is
-ignored, and its header carries a button that **collapses** it instead of closing it. Its icon
+ignored — a panel a reader had moved may start collapsed — and its header carries a button that **collapses** it instead of closing it. Its icon
 stays in the rail: a click opens or collapses it.
 
 ```tsx

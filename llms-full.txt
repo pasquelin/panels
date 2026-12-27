@@ -463,7 +463,7 @@ column, not about the panel that happened to be in it.
 ## `fixed`
 
 A `fixed` panel keeps the place it declares. It cannot be dragged, a placement stored earlier is
-ignored, and its header carries a button that **collapses** it instead of closing it. Its icon
+ignored — a panel a reader had moved may start collapsed — and its header carries a button that **collapses** it instead of closing it. Its icon
 stays in the rail: a click opens or collapses it.
 
 ```tsx
@@ -1095,7 +1095,7 @@ const DOCUMENTS = { editor: Editor }
 | `layout` | A layout to restore, as `api.toJSON()` gave it |
 | `onLayout` | Called whenever the arrangement changes |
 | `onReady` | The api, for opening documents from outside |
-| `onBeforeClose` | Asked before the reader closes a tab, keyboard included. `false`, or a promise of `false` or that fails, keeps it |
+| `onBeforeClose` | Asked before the reader closes a tab, keyboard included. `false`, or a promise of `false` or that fails, keeps it. A tab in a popout window closes on Delete without asking |
 
 ## Opening a document
 
