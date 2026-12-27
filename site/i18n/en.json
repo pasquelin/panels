@@ -63,6 +63,9 @@
     "lead": "There is not much of it, and that is the point. Six things to know."
   },
   "foot": {
+    "privacy": "Privacy",
+    "privacyHref": "https://www.pasquelin.com/en/privacy/",
+    "cookies": "Cookies",
     "docs": "Docs",
     "architecture": "Architecture",
     "note": "MIT · built by alban.pasquelin · the chassis on this page is the library itself",
