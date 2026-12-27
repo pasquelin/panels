@@ -49,12 +49,13 @@ you cannot write yourself.
 
 ## Words
 
-The chassis says four things. They are English by default; pass your own, already translated:
+The chassis says five things. They are English by default; pass your own, already translated:
 
 ```tsx
 <Panels
   labels={{
     closePanel: 'Fermer le panneau',
+    collapsePanel: 'Réduire le panneau',
     resizeZone: 'Redimensionner la zone',
     resizeSplit: 'Redimensionner les deux panneaux',
     resizeBand: 'Redimensionner la bande',

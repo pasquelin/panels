@@ -45,6 +45,11 @@ export type PanelsProps<Id extends string = string> = Omit<PanelsProviderProps<I
   theme?: 'dark' | 'light'
   /** Lets rail buttons be moved and persisted. Disabled for backward compatibility. */
   draggablePanels?: boolean
+  /**
+   * What the bottom band runs under. `'columns'`, the default, lets a half that stands alone run
+   * under the column beside it, which it shortens; `'centre'` keeps both columns full height.
+   */
+  band?: 'columns' | 'centre'
   className?: string
   /** `<Panel>` and `<Center>` descriptors. Anything else is rendered where it stands. */
   children: ReactNode
@@ -113,6 +118,7 @@ export function Panels<Id extends string = string>({
   components,
   children,
   draggablePanels = false,
+  band = 'columns',
   ...provider
 }: PanelsProps<Id>) {
   return (
@@ -126,6 +132,7 @@ export function Panels<Id extends string = string>({
         className={className}
         components={components}
         draggablePanels={draggablePanels}
+        band={band}
       >
         {children}
       </Frame>
@@ -139,6 +146,7 @@ type FrameProps<Id extends string> = Pick<
 > & {
   /** Settled by `Panels`, so the frame reads a plain boolean rather than a third default. */
   draggablePanels: boolean
+  band: 'columns' | 'centre'
 }
 
 /**
@@ -157,6 +165,7 @@ function Frame<Id extends string>({
   components,
   children,
   draggablePanels,
+  band: under,
 }: FrameProps<Id>) {
   const store = usePanelsStore<Id>()
   // The COLUMNS box, not the chassis: the rails, the header and the footer are not room the
@@ -181,6 +190,8 @@ function Frame<Id extends string>({
   }, [store, specs])
 
   const band = useBandHalves<Id>()
+  const shortensLeft = band.left && under === 'columns'
+  const shortensRight = band.right && under === 'columns'
 
   return (
     <ComponentsProvider value={parts}>
@@ -201,21 +212,21 @@ function Frame<Id extends string>({
                 drawing: the strip then starts where that column ends, and the opposite one
                 keeps its full height. */}
                 <div className="pnl-row">
-                  {!band.left && <ZoneEdge<Id> zone="left" labels={words} />}
+                  {!shortensLeft && <ZoneEdge<Id> zone="left" labels={words} />}
 
                   <div className="pnl-stack">
                     <div className="pnl-row">
-                      {band.left && <ZoneEdge<Id> zone="left" labels={words} />}
+                      {shortensLeft && <ZoneEdge<Id> zone="left" labels={words} />}
 
                       <Surface className="pnl-centre">{centre?.props.children}</Surface>
 
-                      {band.right && <ZoneEdge<Id> zone="right" labels={words} />}
+                      {shortensRight && <ZoneEdge<Id> zone="right" labels={words} />}
                     </div>
 
                     <Band<Id> left={band.left} right={band.right} labels={words} />
                   </div>
 
-                  {!band.right && <ZoneEdge<Id> zone="right" labels={words} />}
+                  {!shortensRight && <ZoneEdge<Id> zone="right" labels={words} />}
                 </div>
               </div>
 

@@ -94,6 +94,11 @@ export type PanelSpec<Id extends string = string> = {
   /** Takes the zone WHOLE: shown, the other half draws nothing. `primary` only. */
   solo?: boolean
   /**
+   * The panel keeps the place it declares: no reader moves it, and its header collapses it
+   * instead of closing it. Its rail icon still opens and folds it.
+   */
+  fixed?: boolean
+  /**
    * Lets the actions take the header's free width rather than hug the close button — for a
    * panel whose row is wide and mostly empty, and which carries a whole bar there.
    *
