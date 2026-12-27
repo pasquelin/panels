@@ -415,6 +415,31 @@ describe('panel placement', () => {
     })
   })
 
+  it('leaves a fixed panel where it is declared, whatever was stored', () => {
+    const store = createPanelsStore<'files' | 'chat'>({
+      initial: {
+        views: {},
+        lengths: EMPTY_LENGTHS,
+        placements: {
+          default: {
+            byId: { files: { zone: 'right', slot: 'primary' } },
+            order: ['files', 'chat'],
+          },
+        },
+      },
+    })
+    store.getState().declare([
+      { id: 'files', zone: 'left', slot: 'primary', title: 'Files', fixed: true },
+      { id: 'chat', zone: 'right', slot: 'primary', title: 'Chat' },
+    ])
+    store.getState().settle()
+    const { placements } = store.getState()
+
+    expect(shownIn(store.getState(), 'left').primary).toBe('files')
+    store.getState().movePanel('files', { zone: 'right', slot: 'secondary' }, 0)
+    expect(store.getState().placements).toBe(placements)
+  })
+
   it('moves a hidden panel without opening it', () => {
     const store = made()
     store.getState().settle()

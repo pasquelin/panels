@@ -538,4 +538,43 @@ describe('persistence', () => {
 
     expect(sizesIn(storage)?.left).toBe(420)
   })
+
+  it('collapses a fixed panel instead of closing it, and its icon brings it back', async () => {
+    render(
+      <Panels<Id> storage={null}>
+        <Panel<Id> id="files" zone="left" title="Files" fixed icon={<i />}>
+          <p>file list</p>
+        </Panel>
+      </Panels>,
+    )
+
+    expect(screen.queryByRole('button', { name: 'Close panel' })).not.toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: 'Collapse panel' }))
+    expect(screen.queryByText('file list')).not.toBeInTheDocument()
+
+    await userEvent.click(screen.getByRole('button', { name: 'Files' }))
+    expect(screen.getByText('file list')).toBeInTheDocument()
+  })
+
+  it('keeps the columns full height when the band runs under the centre', () => {
+    const drawn = (band?: 'columns' | 'centre') => {
+      const { container, unmount } = render(
+        <Panels<Id> storage={null} band={band}>
+          <Panel<Id> id="chat" zone="right" title="Chat">
+            <p>conversation</p>
+          </Panel>
+          <Panel<Id> id="outline" zone="bottomRight" title="Outline">
+            <p>outline tree</p>
+          </Panel>
+        </Panels>,
+      )
+      const inside = container.querySelector('.pnl-stack')?.textContent ?? ''
+      unmount()
+      return inside
+    }
+
+    expect(drawn()).toContain('conversation')
+    expect(drawn('centre')).not.toContain('conversation')
+    expect(drawn('centre')).toContain('outline tree')
+  })
 })

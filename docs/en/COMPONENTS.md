@@ -55,6 +55,7 @@ The chassis says four things. They are English by default; pass your own, alread
 <Panels
   labels={{
     closePanel: 'Fermer le panneau',
+    collapsePanel: 'Réduire le panneau',
     resizeZone: 'Redimensionner la zone',
     resizeSplit: 'Redimensionner les deux panneaux',
     resizeBand: 'Redimensionner la bande',

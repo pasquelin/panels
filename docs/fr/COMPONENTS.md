@@ -56,6 +56,7 @@ traduites :
 <Panels
   labels={{
     closePanel: 'Fermer le panneau',
+    collapsePanel: 'Réduire le panneau',
     resizeZone: 'Redimensionner la zone',
     resizeSplit: 'Redimensionner les deux panneaux',
     resizeBand: 'Redimensionner la bande',

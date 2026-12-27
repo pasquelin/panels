@@ -32,6 +32,7 @@ named.
 | `actions` | no | Rendered on the panel's own title row, beside its name |
 | `opens` | no | The size this panel wants when it leads its zone |
 | `solo` | no | Takes the zone whole. `primary` only |
+| `fixed` | no | Keeps its place: neither moved nor closed, only collapsed |
 
 ## Sharing a half
 
@@ -78,6 +79,18 @@ A panel that needs more says so:
 
 A size the reader dragged always wins over it: a length somebody chose is an answer about the
 column, not about the panel that happened to be in it.
+
+## `fixed`
+
+A `fixed` panel keeps the place it declares. It cannot be dragged, a placement stored earlier is
+ignored, and its header carries a button that **collapses** it instead of closing it. Its icon
+stays in the rail: a click opens or collapses it.
+
+```tsx
+<Panel id="alerts" zone="left" title="Alerts" icon={<Bell />} fixed>
+```
+
+The button is named by `labels.collapsePanel`.
 
 ## `solo`
 
