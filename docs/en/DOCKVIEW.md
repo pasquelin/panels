@@ -39,7 +39,7 @@ const DOCUMENTS = { editor: Editor }
 | `layout` | A layout to restore, as `api.toJSON()` gave it |
 | `onLayout` | Called whenever the arrangement changes |
 | `onReady` | The api, for opening documents from outside |
-| `onBeforeClose` | Asked before the reader closes a tab. `false`, or a promise of `false`, keeps it |
+| `onBeforeClose` | Asked before the reader closes a tab, keyboard included. `false`, or a promise of `false` or that fails, keeps it |
 
 ## Opening a document
 

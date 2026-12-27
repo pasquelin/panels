@@ -24,7 +24,8 @@ export type PanelFrameProps<Id extends string> = {
 /**
  * One panel on screen: its surface, its title row, its content.
  *
- * Closing is the only way out, on purpose. A collapsed panel is a third state between open and
+ * Closing is the only way out, on purpose — a `fixed` panel shows it as a fold, and lands in the
+ * same state. A collapsed panel is a third state between open and
  * closed that looks like neither, and the rail already reopens a panel in one click.
  */
 function PanelFrameInner<Id extends string>({
@@ -85,7 +86,7 @@ function PanelFrameInner<Id extends string>({
  */
 export const PanelFrame = memo(PanelFrameInner) as typeof PanelFrameInner
 
-/** The one glyph the library draws itself: a panel with no way out is a panel one loses. */
+/** Which way a fixed panel folds: towards the edge it hangs from. */
 const FOLDS: Record<Zone, number> = {
   left: 0,
   right: 180,

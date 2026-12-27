@@ -13,4 +13,4 @@
 import './dockview-theme.css'
 
 export { DockviewCenter, type DockviewCenterProps, type DocumentTabs } from './DockviewCenter'
-export type { DockviewApi } from 'dockview-react'
+export type { DockviewApi, IDockviewPanel } from 'dockview-react'

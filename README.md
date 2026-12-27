@@ -63,16 +63,17 @@ already there.
 
 ## Panel props
 
-| Prop | Meaning |
-| --- | --- |
-| `id` | Unique, and the type parameter of `<Panels>` |
-| `zone` | Which edge it hangs from |
-| `slot` | `primary` (nearest the edge) or `secondary`. Defaults to `primary` |
-| `title` | Accessible name and header title, **already translated** |
-| `icon` | Anything React renders — the library imposes no icon set |
-| `actions` | Rendered on the panel's own title row |
-| `opens` | The width this panel wants when it leads its zone |
-| `solo` | Takes the zone whole; the other half is put away, not closed, and comes back |
+| Prop      | Meaning                                                                      |
+| --------- | ---------------------------------------------------------------------------- |
+| `id`      | Unique, and the type parameter of `<Panels>`                                 |
+| `zone`    | Which edge it hangs from                                                     |
+| `slot`    | `primary` (nearest the edge) or `secondary`. Defaults to `primary`           |
+| `title`   | Accessible name and header title, **already translated**                     |
+| `icon`    | Anything React renders — the library imposes no icon set                     |
+| `actions` | Rendered on the panel's own title row                                        |
+| `opens`   | The width this panel wants when it leads its zone                            |
+| `fixed`   | Never dragged, and its title row folds it to its icon instead of closing it  |
+| `solo`    | Takes the zone whole; the other half is put away, not closed, and comes back |
 
 ## Driving the panels from anywhere
 
@@ -147,17 +148,17 @@ pnpm dev
 
 ## Documentation
 
-| | 🇫🇷 Français | 🇬🇧 English |
-| --- | --- | --- |
-| **Guide + index** | [docs/fr/](docs/fr/README.md) | [docs/en/](docs/en/README.md) |
-| Panels | [PANELS.md](docs/fr/PANELS.md) | [PANELS.md](docs/en/PANELS.md) |
-| Layout | [LAYOUT.md](docs/fr/LAYOUT.md) | [LAYOUT.md](docs/en/LAYOUT.md) |
-| Hooks | [HOOKS.md](docs/fr/HOOKS.md) | [HOOKS.md](docs/en/HOOKS.md) |
-| Theming | [THEMING.md](docs/fr/THEMING.md) | [THEMING.md](docs/en/THEMING.md) |
-| Components | [COMPONENTS.md](docs/fr/COMPONENTS.md) | [COMPONENTS.md](docs/en/COMPONENTS.md) |
-| Document tabs | [DOCKVIEW.md](docs/fr/DOCKVIEW.md) | [DOCKVIEW.md](docs/en/DOCKVIEW.md) |
-| Recipes | [RECIPES.md](docs/fr/RECIPES.md) | [RECIPES.md](docs/en/RECIPES.md) |
-| Architecture | [ARCHITECTURE.md](docs/ARCHITECTURE.md) | — |
+|                   | 🇫🇷 Français                             | 🇬🇧 English                             |
+| ----------------- | --------------------------------------- | -------------------------------------- |
+| **Guide + index** | [docs/fr/](docs/fr/README.md)           | [docs/en/](docs/en/README.md)          |
+| Panels            | [PANELS.md](docs/fr/PANELS.md)          | [PANELS.md](docs/en/PANELS.md)         |
+| Layout            | [LAYOUT.md](docs/fr/LAYOUT.md)          | [LAYOUT.md](docs/en/LAYOUT.md)         |
+| Hooks             | [HOOKS.md](docs/fr/HOOKS.md)            | [HOOKS.md](docs/en/HOOKS.md)           |
+| Theming           | [THEMING.md](docs/fr/THEMING.md)        | [THEMING.md](docs/en/THEMING.md)       |
+| Components        | [COMPONENTS.md](docs/fr/COMPONENTS.md)  | [COMPONENTS.md](docs/en/COMPONENTS.md) |
+| Document tabs     | [DOCKVIEW.md](docs/fr/DOCKVIEW.md)      | [DOCKVIEW.md](docs/en/DOCKVIEW.md)     |
+| Recipes           | [RECIPES.md](docs/fr/RECIPES.md)        | [RECIPES.md](docs/en/RECIPES.md)       |
+| Architecture      | [ARCHITECTURE.md](docs/ARCHITECTURE.md) | —                                      |
 
 For coding agents: [`llms.txt`](llms.txt) is the mental model, the API and the traps in one
 page; [`llms-full.txt`](llms-full.txt) is every English chapter concatenated. Both ship with the

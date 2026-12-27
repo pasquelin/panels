@@ -38,7 +38,7 @@ describe('DockviewCenter', () => {
 
   it('closes a tab at once when nothing guards it', async () => {
     const api = opened()
-    fireEvent.click(await screen.findByRole('button', { name: 'Close tab' }))
+    fireEvent.click(await screen.findByRole('button', { name: /^Close/ }))
     await waitFor(() => expect(api.getPanel('notes')).toBeUndefined())
   })
 
@@ -48,6 +48,15 @@ describe('DockviewCenter', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Close tab' }))
     await act(() => Promise.resolve())
     expect(guard).toHaveBeenCalledWith(api.getPanel('notes'))
+    expect(api.getPanel('notes')).toBeDefined()
+  })
+
+  it.each(['Delete', 'Backspace'])('asks before %s closes the focused tab', async key => {
+    const guard = vi.fn(() => false)
+    const api = opened(guard)
+    fireEvent.keyDown(screen.getByRole('tab'), { key })
+    await act(() => Promise.resolve())
+    expect(guard).toHaveBeenCalledTimes(1)
     expect(api.getPanel('notes')).toBeDefined()
   })
 

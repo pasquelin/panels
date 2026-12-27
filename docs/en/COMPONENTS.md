@@ -49,7 +49,7 @@ you cannot write yourself.
 
 ## Words
 
-The chassis says four things. They are English by default; pass your own, already translated:
+The chassis says five things. They are English by default; pass your own, already translated:
 
 ```tsx
 <Panels
