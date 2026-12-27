@@ -39,7 +39,7 @@ const DOCUMENTS = { editor: Editeur }
 | `layout` | Une disposition à restaurer, telle que `api.toJSON()` l'a donnée |
 | `onLayout` | Appelée à chaque changement d'arrangement |
 | `onReady` | L'api, pour ouvrir des documents depuis l'extérieur |
-| `onBeforeClose` | Appelée avant que le lecteur ferme un onglet, au clavier compris. `false`, ou une promesse de `false` ou en échec, le garde |
+| `onBeforeClose` | Appelée avant que le lecteur ferme un onglet, au clavier compris. `false`, ou une promesse de `false` ou en échec, le garde. Dans une fenêtre détachée de Dockview, Suppr ferme sans demander |
 
 ## Ouvrir un document
 

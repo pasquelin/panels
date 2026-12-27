@@ -83,7 +83,7 @@ une réponse sur la **colonne**, pas sur le panneau qui s'y trouvait.
 ## `fixed`
 
 Un panneau `fixed` garde la place qu'il déclare. On ne peut pas le glisser, une place enregistrée
-plus tôt est ignorée, et son en-tête porte un bouton qui le **réduit** au lieu de le fermer. Son
+plus tôt est ignorée (un panneau déjà déplacé peut donc démarrer réduit), et son en-tête porte un bouton qui le **réduit** au lieu de le fermer. Son
 icône reste dans le rail : un clic l'ouvre ou le réduit.
 
 ```tsx

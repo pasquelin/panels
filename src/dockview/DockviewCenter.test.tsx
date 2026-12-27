@@ -38,7 +38,7 @@ describe('DockviewCenter', () => {
 
   it('closes a tab at once when nothing guards it', async () => {
     const api = opened()
-    fireEvent.click(await screen.findByRole('button', { name: /^Close/ }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Close tab' }))
     await waitFor(() => expect(api.getPanel('notes')).toBeUndefined())
   })
 
@@ -58,6 +58,15 @@ describe('DockviewCenter', () => {
     await act(() => Promise.resolve())
     expect(guard).toHaveBeenCalledTimes(1)
     expect(api.getPanel('notes')).toBeDefined()
+  })
+
+  it('hands the focus to the tab beside the one a key closed', async () => {
+    const api = opened(() => true)
+    act(() => void api.addPanel({ id: 'plan', component: 'file', title: 'Plan' }))
+    const [notes, plan] = screen.getAllByRole('tab')
+    fireEvent.keyDown(notes!, { key: 'Delete' })
+    await waitFor(() => expect(api.getPanel('notes')).toBeUndefined())
+    await waitFor(() => expect(document.activeElement).toBe(plan))
   })
 
   it('asks once while an answer is pending, then closes on yes', async () => {

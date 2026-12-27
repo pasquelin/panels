@@ -79,10 +79,16 @@ function GuardedTab(props: IDockviewPanelHeaderProps) {
     const onKeyDown = (event: KeyboardEvent) => {
       if (!CLOSING_KEYS.includes(event.key)) return
       // Looked up on the key and not on mount: a tab dragged to another group changes parent.
-      if (event.target !== content.current?.closest('.dv-tab')) return
+      const tab = content.current?.closest('.dv-tab')
+      if (!tab || event.target !== tab) return
       event.preventDefault()
       event.stopPropagation()
-      void close()
+
+      // Dockview hands the focus to the next tab when it closes one itself; so does this.
+      const beside = tab.nextElementSibling ?? tab.previousElementSibling
+      void close().then(() => {
+        if (!tab.isConnected && beside instanceof HTMLElement) beside.focus()
+      })
     }
     document.addEventListener('keydown', onKeyDown, true)
     return () => document.removeEventListener('keydown', onKeyDown, true)
@@ -153,8 +159,7 @@ export function DockviewCenter({
       <DockviewReact
         className={cx('pnl-dockview', className)}
         components={documents}
-        // Dockview's own tab stays for a project that guards nothing.
-        defaultTabComponent={onBeforeClose ? GuardedTab : undefined}
+        defaultTabComponent={GuardedTab}
         watermarkComponent={empty}
         onReady={ready}
       />
