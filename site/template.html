@@ -22,12 +22,8 @@
          sont rendus par `site/build.mjs`, avec l'adresse de CETTE langue. -->
     {{seo}}
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
+    <!-- Polices servies par le site : rien n'est demandé à Google avant l'accord du visiteur. -->
+    <link rel="stylesheet" href="{{root}}assets/fonts/fonts.css" />
     <link rel="stylesheet" href="{{root}}tokens.css" />
     <link rel="stylesheet" href="{{root}}styles.css" />
 
@@ -325,6 +321,8 @@ useContainerFit(ref)</code></pre>
           <a class="link" href="https://www.linkedin.com/in/alban-pasquelin/" target="_blank" rel="noopener">LinkedIn</a>
           <a class="link" href="https://github.com/pasquelin" target="_blank" rel="noopener">@pasquelin</a>
           <a class="link" href="{{foot.authorHref}}" rel="author">Alban Pasquelin</a>
+          <a class="link" href="{{foot.privacyHref}}">{{foot.privacy}}</a>
+          <button class="link" type="button" data-consent-settings>{{foot.cookies}}</button>
           <a class="link" href="https://github.com/pasquelin/panels/blob/main/THIRD-PARTY-NOTICES.md"
             >{{foot.notices}}</a
           >
