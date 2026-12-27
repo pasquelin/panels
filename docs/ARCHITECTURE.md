@@ -111,7 +111,7 @@ not something a repaint should reach.
   arranging apart: `view` names an arrangement and nothing more. The router changes the children;
   the view says which arrangement they are drawn in.
 - **capabilities** — a panel that should not be offered is a panel you do not declare.
-- **i18n** — four strings, passed in already translated.
+- **i18n** — five strings, passed in already translated.
 - **an icon set** — `icon` takes any node.
 - **tooltips** — and everything else a design system puts on a button. The two buttons the
   chassis draws itself are replaceable (`components`), which is what keeps `tooltip`, `shortcut`

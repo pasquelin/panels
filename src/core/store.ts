@@ -181,7 +181,7 @@ export function arrangedRegistry<Id extends string>(state: Arranged<Id>): PanelS
     .sort((a, b) => (rank.get(a.id) ?? last) - (rank.get(b.id) ?? last))
     .map(spec => {
       const moved = layout.byId[spec.id]
-      return moved ? { ...spec, ...moved } : spec
+      return moved && spec.fixed !== true ? { ...spec, ...moved } : spec
     })
 
   const byLayout = ARRANGED.get(state.registry) ?? new WeakMap()
@@ -254,6 +254,7 @@ function sameSpecs<Id extends string>(held: PanelSpec<Id>[], next: PanelSpec<Id>
         spec.title === other.title &&
         spec.opens === other.opens &&
         spec.solo === other.solo &&
+        spec.fixed === other.fixed &&
         spec.fillActions === other.fillActions &&
         spec.icon === other.icon
       )
@@ -606,7 +607,7 @@ export function createPanelsStore<Id extends string = string>(
       set(state => {
         const declared = specOf(state.registry, id)
         const spec = specOf(arrangedRegistry(state), id)
-        if (!declared || !spec) return state
+        if (!declared || !spec || spec.fixed === true) return state
 
         // `primary` only, as `PanelSpec.solo` says: dropped in a second half, a solo panel would
         // silence the very half it was put in and draw nowhere.

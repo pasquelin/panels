@@ -50,6 +50,9 @@ milieu.
 C'est aussi pourquoi une colonne latérale court jusqu'au pied du cadre **sauf si** la moitié de la
 bande de son côté dessine.
 
+`band="centre"` sur `<Panels>` retire cette exception : la bande court sous le centre seul, et les
+deux colonnes gardent toute leur hauteur.
+
 ## Le centre
 
 Ce que vous mettez dans `<Panels.Center>`. Il reste au même endroit de l'arbre React à travers
