@@ -60,7 +60,14 @@ function ZoneEdgeInner<Id extends string = string>({ zone, labels }: ZoneEdgePro
       className={cx('pnl-zone', lying ? 'pnl-zone--row' : 'pnl-zone--col')}
       style={{ [lying ? 'height' : 'width']: size }}
     >
-      {primary && <PanelFrame panel={primary} closeLabel={labels.closePanel} onFocus={focusZone} />}
+      {primary && (
+        <PanelFrame
+          panel={primary}
+          closeLabel={labels.closePanel}
+          collapseLabel={labels.collapsePanel}
+          onFocus={focusZone}
+        />
+      )}
 
       {/* Only between two open halves: a lone panel has nothing to be dragged against. */}
       {primary && secondary && (
@@ -83,6 +90,7 @@ function ZoneEdgeInner<Id extends string = string>({ zone, labels }: ZoneEdgePro
           // the rest; alone, it fills the zone.
           length={primary && split !== undefined ? split : undefined}
           closeLabel={labels.closePanel}
+          collapseLabel={labels.collapsePanel}
           onFocus={focusZone}
         />
       )}

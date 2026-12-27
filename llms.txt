@@ -94,11 +94,11 @@ usual missing piece.
 `PanelHeader` `IconButton` `Separator` `ResizeHandle`
 
 ### `<Panels>` props
-`store` `storageKey` `storage` `defaultOpen` `view` `placementScope` `draggablePanels` `header`
+`store` `storageKey` `storage` `defaultOpen` `view` `placementScope` `draggablePanels` `band` `header`
 `footer` `railHeader` `labels` `components` `theme` `className`
 
 ### `<Panel>` props
-`id` `zone` `slot?` `title` `icon?` `actions?` `opens?` `solo?` `fillActions?`
+`id` `zone` `slot?` `title` `icon?` `actions?` `opens?` `solo?` `fixed?` `fillActions?`
 
 ### Hooks
 - `usePanels<Id>()` → `{ panels, reveal, close, toggle, isShown, focusedZone, reset }`
@@ -116,7 +116,7 @@ usual missing piece.
 `isLeading` `cx`
 
 ### Optional entry point
-`@pasquelin/panels/dockview` → `DockviewCenter`, for document tabs. Separate so its weight only
+`@pasquelin/panels/dockview` → `DockviewCenter`, for document tabs (`onBeforeClose` guards closing). Separate so its weight only
 lands on projects that want it. Requires `dockview-react` as a peer.
 
 ## Driving it from outside React

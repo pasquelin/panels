@@ -150,7 +150,7 @@ export function RailZone<Id extends string = string>({ zone }: { zone: Zone }) {
                           'pnl-rail__button-wrap',
                           carrying === panel.id && 'pnl-rail__button-wrap--carried',
                         )}
-                        {...drag.bind(panel)}
+                        {...(panel.fixed ? undefined : drag.bind(panel))}
                       >
                         {button}
                       </div>

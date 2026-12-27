@@ -1,7 +1,7 @@
 import { memo, type Ref } from 'react'
 import { cx } from '../core/cx'
 import { usePanelsActions } from '../core/context'
-import { isHorizontal, type PanelSpec } from '../core/types'
+import { isHorizontal, type PanelSpec, type Zone } from '../core/types'
 import { usePanelContent } from './content'
 import { PanelHeader } from './PanelHeader'
 import { Separator } from './Separator'
@@ -14,6 +14,8 @@ export type PanelFrameProps<Id extends string> = {
   length?: number
   /** Text of the close button, already translated. */
   closeLabel: string
+  /** Names the button of a `fixed` panel. Left out, it reads as `closeLabel`. */
+  collapseLabel?: string
   onFocus: () => void
   /** The surface itself, for a parent that has to measure this half. */
   ref?: Ref<HTMLElement>
@@ -22,13 +24,15 @@ export type PanelFrameProps<Id extends string> = {
 /**
  * One panel on screen: its surface, its title row, its content.
  *
- * Closing is the only way out, on purpose. A collapsed panel is a third state between open and
+ * Closing is the only way out, on purpose — a `fixed` panel shows it as a fold, and lands in the
+ * same state. A collapsed panel is a third state between open and
  * closed that looks like neither, and the rail already reopens a panel in one click.
  */
 function PanelFrameInner<Id extends string>({
   panel,
   length,
   closeLabel,
+  collapseLabel = closeLabel,
   onFocus,
   ref,
 }: PanelFrameProps<Id>) {
@@ -55,11 +59,11 @@ function PanelFrameInner<Id extends string>({
           <>
             {held?.actions !== undefined && <Separator />}
             <IconButton
-              label={closeLabel}
+              label={panel.fixed ? collapseLabel : closeLabel}
               acts
               onClick={() => close(panel.zone, panel.slot)}
               className="pnl-icon-button--header"
-              icon={<CloseGlyph />}
+              icon={panel.fixed ? <CollapseGlyph zone={panel.zone} /> : <CloseGlyph />}
             />
           </>
         }
@@ -82,7 +86,34 @@ function PanelFrameInner<Id extends string>({
  */
 export const PanelFrame = memo(PanelFrameInner) as typeof PanelFrameInner
 
-/** The one glyph the library draws itself: a panel with no way out is a panel one loses. */
+/** Which way a fixed panel folds: towards the edge it hangs from. */
+const FOLDS: Record<Zone, number> = {
+  left: 0,
+  right: 180,
+  top: 90,
+  bottomLeft: 270,
+  bottomRight: 270,
+}
+
+/** Points at the edge the panel folds into. */
+function CollapseGlyph({ zone }: { zone: Zone }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width="16"
+      height="16"
+      aria-hidden="true"
+      focusable="false"
+      style={{ transform: `rotate(${FOLDS[zone]}deg)` }}
+    >
+      <path
+        fill="currentColor"
+        d="M18.41 7.41 17 6l-6 6 6 6 1.41-1.41L13.83 12zM12.41 7.41 11 6l-6 6 6 6 1.41-1.41L7.83 12z"
+      />
+    </svg>
+  )
+}
+
 function CloseGlyph() {
   return (
     <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false">

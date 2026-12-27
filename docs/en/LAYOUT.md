@@ -49,6 +49,9 @@ opposite column; together they split the width, parted by a handle that starts a
 That is also why a side column runs to the foot of the frame **unless** the band's half on its
 side is drawing.
 
+`band="centre"` on `<Panels>` lifts that exception: the band runs under the centre alone, and both
+columns keep their full height.
+
 ## The centre
 
 Whatever you put in `<Panels.Center>`. It stays at the same place in the React tree through every
