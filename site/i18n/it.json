@@ -63,6 +63,9 @@
     "lead": "Non è molta, ed è proprio questo il punto. Sei cose da sapere."
   },
   "foot": {
+    "privacy": "Privacy",
+    "privacyHref": "https://www.pasquelin.com/en/privacy/",
+    "cookies": "Cookie",
     "docs": "Docs",
     "architecture": "Architettura",
     "note": "MIT · di alban.pasquelin · il telaio di questa pagina è la libreria stessa",

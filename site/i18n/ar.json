@@ -64,6 +64,9 @@
     "lead": "ليست كبيرة، وهذا هو المقصود. ستة أمور تكفي."
   },
   "foot": {
+    "privacy": "الخصوصية",
+    "privacyHref": "https://www.pasquelin.com/en/privacy/",
+    "cookies": "ملفات تعريف الارتباط",
     "docs": "التوثيق",
     "architecture": "البنية",
     "note": "رخصة MIT · من إعداد alban.pasquelin · الهيكل في هذه الصفحة هو المكتبة نفسها",

@@ -63,6 +63,9 @@
     "lead": "No hay mucha, y esa es la idea. Seis cosas que saber."
   },
   "foot": {
+    "privacy": "Privacidad",
+    "privacyHref": "https://www.pasquelin.com/en/privacy/",
+    "cookies": "Cookies",
     "docs": "Docs",
     "architecture": "Arquitectura",
     "note": "MIT · por alban.pasquelin · el chasis de esta página es la propia biblioteca",

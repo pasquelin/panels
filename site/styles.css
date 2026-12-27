@@ -258,6 +258,16 @@ a {
   font-weight: 500;
 }
 
+/* « Cookies » rouvre le choix : un bouton, avec l'allure des liens voisins. */
+button.link {
+  padding: 0;
+  border-width: 0 0 1px;
+  background: none;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
 .link:hover {
   border-bottom-color: currentColor;
 }
