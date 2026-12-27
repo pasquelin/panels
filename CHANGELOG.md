@@ -14,8 +14,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   `labels.collapsePanel`.
 - **`band="centre"` on `<Panels>`.** The bottom band runs under the centre alone, and both columns
   keep their full height. The default, `'columns'`, is what the chassis has always drawn.
-- **`onBeforeClose` on `<DockviewCenter>`.** Asked before the reader closes a tab, by its button or
-  the middle click. `false`, or a promise of `false`, keeps the tab.
+- **`onBeforeClose` on `<DockviewCenter>`.** Asked before the reader closes a tab, by its button,
+  the middle click, or Delete and Backspace on it. `false`, or a promise of `false`, keeps the tab.
 
 ## [0.4.1] — 2026-09-03
 

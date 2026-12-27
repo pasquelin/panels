@@ -104,3 +104,8 @@
   background-color: var(--pnl-elevated);
   color: var(--pnl-text);
 }
+
+/* The guard's own wrapper: it finds the tab, it does not lay anything out. */
+.pnl-dockview .pnl-tab {
+  display: contents;
+}

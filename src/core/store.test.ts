@@ -440,6 +440,31 @@ describe('panel placement', () => {
     expect(store.getState().placements).toBe(placements)
   })
 
+  it('opens a panel at home when it was showing elsewhere before becoming fixed', () => {
+    const store = createPanelsStore<'files' | 'chat'>({
+      initial: {
+        views: { default: { left: {}, right: { primary: 'files' } } },
+        lengths: EMPTY_LENGTHS,
+        placements: {
+          default: {
+            byId: { files: { zone: 'right', slot: 'primary' } },
+            order: ['files', 'chat'],
+          },
+        },
+      },
+    })
+    store.getState().declare([
+      { id: 'files', zone: 'left', slot: 'primary', title: 'Files', fixed: true },
+      { id: 'chat', zone: 'right', slot: 'primary', title: 'Chat' },
+    ])
+    store.getState().settle()
+    expect(shownIn(store.getState(), 'left').primary).toBe('files')
+
+    store.getState().close('left', 'primary')
+    store.getState().settle()
+    expect(shownIn(store.getState(), 'left').primary).toBeUndefined()
+  })
+
   it('moves a hidden panel without opening it', () => {
     const store = made()
     store.getState().settle()

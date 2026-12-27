@@ -190,6 +190,31 @@ export function arrangedRegistry<Id extends string>(state: Arranged<Id>): PanelS
   return arranged
 }
 
+/**
+ * The state once every panel the project has since declared `fixed` has left the place a reader
+ * once gave it. One that was showing there is opened at home: its own half was closed behind it
+ * by the move, and it would otherwise come back hidden.
+ */
+function withFixedHome<Id extends string>(state: PanelsState<Id>): PanelsState<Id> {
+  const layout = layoutOf(state)
+  const strays = state.registry.filter(spec => spec.fixed === true && layout?.byId[spec.id])
+  if (!layout || strays.length === 0) return state
+
+  const byId = { ...layout.byId }
+  const open = { ...openOf(state) }
+  for (const { id, zone, slot } of strays) {
+    const from = byId[id]
+    if (from && open[from.zone]?.[from.slot] === id) open[zone] = { ...open[zone], [slot]: id }
+    delete byId[id]
+  }
+
+  return {
+    ...state,
+    placements: { ...state.placements, [placementScopeOf(state)]: { ...layout, byId } },
+    views: isSettled(state, state.view) ? { ...state.views, [state.view]: open } : state.views,
+  }
+}
+
 /** The arrangement of the view in front. Empty until that view has been settled. */
 export function openOf<Id extends string>(state: Arranged<Id>): OpenByZone<Id> {
   return state.views[state.view] ?? {}
@@ -494,13 +519,18 @@ export function createPanelsStore<Id extends string = string>(
     // Having an entry in `views` IS the record of having been settled. No second field can then
     // disagree about which views have been opened, or fall out of step when a reset clears them.
     settle: defaults =>
-      set(state => {
+      set(before => {
+        const state = withFixedHome(before)
         const held = defaults ?? state.defaults
         if (isSettled(state, state.view)) {
-          return held === state.defaults ? state : { defaults: held }
+          return held === state.defaults ? state : { ...state, defaults: held }
         }
 
-        return { views: arranged(state, opening(state, held)), defaults: held }
+        return {
+          placements: state.placements,
+          views: arranged(state, opening(state, held)),
+          defaults: held,
+        }
       }),
 
     // Settles the view it arrives at, rather than leaving that to the next render: a project

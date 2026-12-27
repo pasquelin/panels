@@ -40,7 +40,8 @@ export type DockviewCenterProps = {
   /** Drawn while no document is open. Without one, Dockview shows a bare watermark. */
   empty?: FunctionComponent
   /**
-   * Asked before the reader closes a tab, by its button or the middle click. `false` keeps the
+   * Asked before the reader closes a tab: its button, the middle click, or Delete on it. `false`
+   * — or a promise that fails — keeps the
    * tab; a promise lets the project ask first. `panel.api.close()` stays unguarded: it is how the
    * project closes a tab it has already decided about.
    */
@@ -52,9 +53,12 @@ type Guard = NonNullable<DockviewCenterProps['onBeforeClose']>
 
 const GuardContext = createContext<{ current: Guard | undefined }>({ current: undefined })
 
+const CLOSING_KEYS = ['Delete', 'Backspace']
+
 function GuardedTab(props: IDockviewPanelHeaderProps) {
   const guard = useContext(GuardContext)
   const asking = useRef(false)
+  const content = useRef<HTMLSpanElement>(null)
   const { api, containerApi } = props
 
   const close = useCallback(async () => {
@@ -69,7 +73,26 @@ function GuardedTab(props: IDockviewPanelHeaderProps) {
     }
   }, [api, containerApi, guard])
 
-  return <DockviewDefaultTab {...props} closeActionOverride={() => void close()} />
+  // 🛑 Dockview closes a focused tab on these keys by itself, and `closeActionOverride` is never
+  // asked. The key is taken on the way DOWN to the tab, before Dockview's own listener.
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (!CLOSING_KEYS.includes(event.key)) return
+      // Looked up on the key and not on mount: a tab dragged to another group changes parent.
+      if (event.target !== content.current?.closest('.dv-tab')) return
+      event.preventDefault()
+      event.stopPropagation()
+      void close()
+    }
+    document.addEventListener('keydown', onKeyDown, true)
+    return () => document.removeEventListener('keydown', onKeyDown, true)
+  }, [close])
+
+  return (
+    <span ref={content} className="pnl-tab">
+      <DockviewDefaultTab {...props} closeActionOverride={() => void close()} />
+    </span>
+  )
 }
 
 /**
@@ -130,7 +153,8 @@ export function DockviewCenter({
       <DockviewReact
         className={cx('pnl-dockview', className)}
         components={documents}
-        defaultTabComponent={GuardedTab}
+        // Dockview's own tab stays for a project that guards nothing.
+        defaultTabComponent={onBeforeClose ? GuardedTab : undefined}
         watermarkComponent={empty}
         onReady={ready}
       />

@@ -49,7 +49,7 @@ dedans que vous ne puissiez écrire vous-même.
 
 ## Les mots
 
-Le châssis dit quatre choses. Elles sont en anglais par défaut ; passez les vôtres, déjà
+Le châssis dit cinq choses. Elles sont en anglais par défaut ; passez les vôtres, déjà
 traduites :
 
 ```tsx

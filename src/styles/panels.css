@@ -247,8 +247,14 @@
   flex: 1;
 }
 
+/* `MIN_SPLIT`: the divider keeps its stored place, and the band may be narrower than it was. */
 .pnl-band__half--rest {
   flex: 1;
+  min-width: 100px;
+}
+
+.pnl-zone--row > .pnl-surface--fill {
+  min-width: 100px;
 }
 
 /* ---- surface ---- */
