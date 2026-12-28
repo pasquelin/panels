@@ -63,6 +63,9 @@
     "lead": "Il n’y en a pas beaucoup, et c’est le but. Six choses à savoir."
   },
   "foot": {
+    "privacy": "Confidentialité",
+    "privacyHref": "https://www.pasquelin.com/fr/privacy/",
+    "cookies": "Cookies",
     "docs": "Docs",
     "architecture": "Architecture",
     "note": "MIT · par alban.pasquelin · le châssis de cette page est la bibliothèque elle-même",

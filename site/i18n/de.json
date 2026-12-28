@@ -63,6 +63,9 @@
     "lead": "Es ist wenig, und genau das ist der Punkt. Sechs Dinge, die man wissen muss."
   },
   "foot": {
+    "privacy": "Datenschutz",
+    "privacyHref": "https://www.pasquelin.com/en/privacy/",
+    "cookies": "Cookies",
     "docs": "Docs",
     "architecture": "Architektur",
     "note": "MIT · von alban.pasquelin · das Gerüst dieser Seite ist die Bibliothek selbst",
