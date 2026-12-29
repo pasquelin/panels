@@ -40,6 +40,7 @@ const DOCUMENTS = { editor: Editeur }
 | `onLayout` | Appelée à chaque changement d'arrangement |
 | `onReady` | L'api, pour ouvrir des documents depuis l'extérieur |
 | `onBeforeClose` | Appelée avant que le lecteur ferme un onglet, au clavier compris. `false`, ou une promesse de `false` ou en échec, le garde. Dans une fenêtre détachée de Dockview, Suppr ferme sans demander |
+| `isPinned` | Les onglets qui gardent les premières places : un accueil, par exemple. Pas de croix, pas de glisser, pas de fermeture au clavier ni au clic du milieu, et aucun onglet ne se dépose avant. `panel.api.close()` le ferme toujours |
 
 ## Ouvrir un document
 
@@ -51,6 +52,14 @@ const ouvrir = (nom: string) => {
   api.addPanel({ id: nom, component: 'editor', title: nom, params: { name: nom } })
 }
 ```
+
+## Déplacer un onglet
+
+Une zone de dépôt est une promesse : elle ne paraît que si lâcher l'onglet change quelque chose.
+Rien ne s'affiche donc quand on pose un onglet sur lui-même, du côté d'un voisin où il est déjà,
+sur le bord de son groupe quand il y est seul, ou là où son groupe se trouve déjà.
+
+Un trait entre deux onglets montre la place exacte. Maj + clic ne détache pas un onglet.
 
 ## Un panneau n'entre jamais au centre
 

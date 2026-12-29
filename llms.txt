@@ -116,7 +116,7 @@ usual missing piece.
 `isLeading` `cx`
 
 ### Optional entry point
-`@pasquelin/panels/dockview` → `DockviewCenter`, for document tabs (`onBeforeClose` guards closing). Separate so its weight only
+`@pasquelin/panels/dockview` → `DockviewCenter`, for document tabs (`onBeforeClose` guards closing, `isPinned` holds the first places). Separate so its weight only
 lands on projects that want it. Requires `dockview-react` as a peer.
 
 ## Driving it from outside React
