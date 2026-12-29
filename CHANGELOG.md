@@ -5,6 +5,29 @@ All notable changes to `@pasquelin/panels`.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+## [0.6.0] — 2026-12-29
+
+### Added
+
+- **`isPinned` on `<DockviewCenter>`.** The tabs it names hold the first places of their group:
+  no close button, no drag, no closing by key or middle click, and no tab dropped before them.
+
+### Changed
+
+- **A line between two tabs shows where the dragged one will land**, instead of a tint over half of
+  its neighbour.
+- **The close button stays on a tab in the background.** It went and came back with each tab shown.
+- **A shift-click no longer tears a tab off** into a box floating over the others.
+
+### Fixed
+
+- **A drop that changes nothing is no longer offered**: a tab over itself or where it already is, the
+  edge of a group holding only that tab, the side of the centre its group already takes.
+- **The picture under the pointer keeps the shape of the tab.** Dockview copies it out of the centre,
+  where the rules laying out the icon, the name and the cross no longer reached it.
+
 ## [0.5.0] — 2026-12-27
 
 ### Added

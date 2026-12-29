@@ -56,12 +56,16 @@
   transition: background-color 120ms ease;
 }
 
+/* 🛑 `.dv-tab-ghost-drag` is the picture that follows the pointer: Dockview copies the tab into the
+   body, out of `.pnl-dockview`, and freezes the style of the tab alone. A rule for what is INSIDE
+   a tab names both, or the picture falls apart: icon above, title under it, cross outside. */
+
 /* THIS is the row, not `.dv-tab` above it. dockview-react mounts a custom tab inside a
    `dv-react-part` div it builds in JS, which its stylesheet never mentions — so it stays a
    block, and the title (`width: 100%`) and the close button stack inside it. The strip's height
    then cut the button in half: a cross under the title instead of beside it. Measured on the
    running application, where the button started at the tab's own bottom edge. */
-.pnl-dockview .dv-tab > .dv-react-part {
+:is(.pnl-dockview .dv-tab, .dv-tab-ghost-drag) > .dv-react-part {
   display: flex;
   align-items: center;
   min-width: 0;
@@ -69,7 +73,7 @@
 
 /* The title yields, the cross never does: a long name shortens rather than pushing the button
    out of the tab it belongs to. */
-.pnl-dockview .dv-tab .dv-default-tab {
+:is(.pnl-dockview .dv-tab, .dv-tab-ghost-drag) .dv-default-tab {
   min-width: 0;
 }
 
@@ -79,14 +83,14 @@
 
 /* Dockview sizes the tab content off its own line-height; without this the strip keeps the
    height the container no longer has. */
-.pnl-dockview .dv-default-tab {
+:is(.pnl-dockview .dv-tab, .dv-tab-ghost-drag) .dv-default-tab {
   height: 100%;
   padding: 0 4px;
 }
 
 /* The close affordance is a disc, and only under the pointer: a permanent hit area on every tab
    competes with the tab's own name. */
-.pnl-dockview .dv-default-tab-action {
+:is(.pnl-dockview .dv-tab, .dv-tab-ghost-drag) .dv-default-tab-action {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -106,6 +110,27 @@
 }
 
 /* The guard's own wrapper: it finds the tab, it does not lay anything out. */
-.pnl-dockview .pnl-tab {
+:is(.pnl-dockview, .dv-tab-ghost-drag) .pnl-tab {
   display: contents;
+}
+
+/* The cross stays on a tab in the background. Dockview hides it there until the pointer comes, so
+   a tab changed shape each time another was shown. */
+.pnl-dockview .dv-tab.dv-inactive-tab .dv-default-tab .dv-default-tab-action {
+  visibility: visible;
+}
+
+/* `!important` against the seven classes Dockview counts on a tab; no transition, or the copy is
+   taken on its first frame. */
+.pnl-dockview .dv-tab.pnl-tab-lifted {
+  background-color: var(--pnl-elevated) !important;
+  transition: none;
+}
+
+/* Where the tab will land, in the full accent: at the tint a landing ZONE takes, a line this thin
+   does not show. */
+.pnl-dockview .dv-drop-target-anchor.dv-drop-target-anchor-line,
+.pnl-dockview .dv-tab .dv-drop-target-selection.dv-drop-target-small-horizontal {
+  border-radius: 2px;
+  background-color: var(--pnl-accent);
 }
