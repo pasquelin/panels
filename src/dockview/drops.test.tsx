@@ -64,8 +64,8 @@ function offered(
     kind,
     position,
     group: kind === 'edge' ? undefined : group,
-    nativeEvent: { clientX: (tab?.getBoundingClientRect().left ?? 0) + 10 },
-    getData: () => ({ groupId: source.id, panelId: dragged }),
+    nativeEvent: { clientX: (tab?.getBoundingClientRect().left ?? 0) + 10, clientY: 10 },
+    getData: () => ({ viewId: api.id, groupId: source.id, panelId: dragged }),
   }
   return offersDrop(api, event as unknown as DockviewWillShowOverlayLocationEvent, isPinned)
 }
@@ -153,6 +153,114 @@ describe('offersDrop', () => {
     expect(offered(api, 'b', { kind: 'tab', over: 'home', position: 'right' }, isHome)).toBe(true)
     expect(offered(api, 'home', { kind: 'tab', over: 'b', position: 'right' }, isHome)).toBe(false)
     expect(offered(api, 'home', { kind: 'content', position: 'right' }, isHome)).toBe(false)
+  })
+
+  it('never moves a pinned tab along with its whole group', () => {
+    const api = centre(['home', 'a', 'b'], isHome)
+    act(() => api.getPanel('b')!.api.moveTo({ group: api.getPanel('a')!.group, position: 'right' }))
+    place(api)
+    const drop = (from: string, onto: string) =>
+      offersDrop(
+        api,
+        {
+          kind: 'content',
+          position: 'center',
+          group: api.getPanel(onto)!.group,
+          getData: () => ({
+            viewId: api.id,
+            groupId: api.getPanel(from)!.group.id,
+            panelId: null,
+          }),
+        } as unknown as DockviewWillShowOverlayLocationEvent,
+        isHome,
+      )
+    expect(drop('home', 'b')).toBe(false)
+    expect(drop('b', 'home')).toBe(true)
+  })
+
+  it('leaves the tabs of another centre to the project, even under the same group id', () => {
+    const api = centre(['a'])
+    const group = api.getPanel('a')!.group
+    const event = {
+      kind: 'content',
+      position: 'center',
+      group,
+      getData: () => ({ viewId: 'another', groupId: group.id, panelId: 'z' }),
+    }
+    expect(offersDrop(api, event as unknown as DockviewWillShowOverlayLocationEvent, none)).toBe(
+      true,
+    )
+  })
+
+  it('moves a chip of several tabs inside its own group', () => {
+    const api = centre(['a', 'b', 'c'])
+    place(api)
+    const { group } = api.getPanel('a')!
+    const chip = { id: 'chip', panelIds: ['a', 'b'] }
+    vi.spyOn(api, 'getTabGroups').mockReturnValue([chip] as unknown as ReturnType<
+      DockviewApi['getTabGroups']
+    >)
+    const drop = (kind: string, position: string) =>
+      offersDrop(
+        api,
+        {
+          kind,
+          position,
+          group,
+          nativeEvent: { clientX: 210, clientY: 10 },
+          getData: () => ({
+            viewId: api.id,
+            groupId: group.id,
+            panelId: null,
+            tabGroupId: chip.id,
+          }),
+        } as unknown as DockviewWillShowOverlayLocationEvent,
+        none,
+      )
+    expect(drop('tab', 'right')).toBe(true)
+    expect(drop('header_space', 'center')).toBe(true)
+    expect(drop('content', 'right')).toBe(true)
+  })
+
+  it('puts in front a tab pinned late, without taking the reader out of another group', () => {
+    const view = (isPinned: (panel: IDockviewPanel) => boolean) => (
+      <DockviewCenter
+        documents={DOCUMENTS}
+        isPinned={isPinned}
+        onReady={ready => {
+          api = ready
+        }}
+      />
+    )
+    let api: DockviewApi | undefined
+    const { rerender } = render(view(none))
+    const held = api!
+    act(() => ['a', 'home', 'b'].forEach(id => void held.addPanel({ id, component: 'file' })))
+    act(() =>
+      held.getPanel('b')!.api.moveTo({ group: held.getPanel('a')!.group, position: 'right' }),
+    )
+    act(() => held.getPanel('home')!.api.setActive())
+    act(() => held.getPanel('b')!.api.setActive())
+
+    act(() => rerender(view(isHome)))
+    expect(held.getPanel('home')!.group.panels.map(({ id }) => id)).toEqual(['home', 'a'])
+    expect(held.activePanel?.id).toBe('b')
+  })
+
+  it('puts the pinned tab of a stored layout in front from the start', () => {
+    const stored = centre(['a', 'home']).toJSON()
+    let api: DockviewApi | undefined
+    render(
+      <DockviewCenter
+        documents={DOCUMENTS}
+        isPinned={isHome}
+        layout={stored}
+        onReady={ready => {
+          api = ready
+        }}
+      />,
+    )
+    expect(api!.panels.map(({ id }) => id)).toEqual(['home', 'a'])
   })
 
   it('puts the pinned tab in front, whenever it opens, and leaves it in view', async () => {

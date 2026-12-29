@@ -163,6 +163,7 @@ export function DockviewCenter({
   const restored = useRef(false)
   const guard = useRef(onBeforeClose)
   const pinned = useRef(isPinned)
+  const dock = useRef<DockviewApi>(undefined)
   // Read when a change lands, not when Dockview became ready: `onReady` fires once, and the
   // callback it captured was the first render's — a project rebuilding `onLayout` with fresh
   // state was still handing changes to the stale one.
@@ -172,6 +173,10 @@ export function DockviewCenter({
     guard.current = onBeforeClose
     pinned.current = isPinned
   }, [onLayout, onBeforeClose, isPinned])
+
+  useEffect(() => {
+    if (dock.current) keepPinnedFirst(dock.current, isPinned)
+  }, [isPinned])
 
   const ready = useCallback(
     (event: DockviewReadyEvent) => {
@@ -193,6 +198,9 @@ export function DockviewCenter({
       // document opened by the project on `onReady` would be added and then thrown away.
       onReady?.(event.api)
 
+      // Dockview tells nobody about the changes made so far: a stored layout may predate the pin.
+      keepPinnedFirst(event.api, pinned.current)
+      dock.current = event.api
       event.api.onDidLayoutChange(() => {
         keepPinnedFirst(event.api, pinned.current)
         layoutChanged.current?.(event.api.toJSON())
