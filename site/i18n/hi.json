@@ -63,6 +63,9 @@
     "lead": "बहुत कुछ नहीं है, और यही बात है। जानने लायक छह चीज़ें।"
   },
   "foot": {
+    "privacy": "गोपनीयता",
+    "privacyHref": "https://www.pasquelin.com/en/privacy/",
+    "cookies": "कुकी",
     "docs": "दस्तावेज़",
     "architecture": "संरचना",
     "note": "MIT · alban.pasquelin द्वारा · इस पेज का ढाँचा स्वयं यही लाइब्रेरी है",

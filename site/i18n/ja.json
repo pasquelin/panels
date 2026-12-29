@@ -63,6 +63,9 @@
     "lead": "多くはありません。それが狙いです。知るべきことは 6 つ。"
   },
   "foot": {
+    "privacy": "プライバシー",
+    "privacyHref": "https://www.pasquelin.com/en/privacy/",
+    "cookies": "Cookie",
     "docs": "ドキュメント",
     "architecture": "アーキテクチャ",
     "note": "MIT · 作 alban.pasquelin · このページの骨組みはライブラリそのものです",

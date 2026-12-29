@@ -63,6 +63,9 @@
     "lead": "Tidak banyak, dan memang itu maksudnya. Enam hal yang perlu diketahui."
   },
   "foot": {
+    "privacy": "Privasi",
+    "privacyHref": "https://www.pasquelin.com/en/privacy/",
+    "cookies": "Cookie",
     "docs": "Dokumen",
     "architecture": "Arsitektur",
     "note": "MIT · oleh alban.pasquelin · rangka di halaman ini adalah pustakanya sendiri",

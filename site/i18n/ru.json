@@ -63,6 +63,9 @@
     "lead": "Её немного, и в этом весь смысл. Шесть вещей, которые стоит знать."
   },
   "foot": {
+    "privacy": "Конфиденциальность",
+    "privacyHref": "https://www.pasquelin.com/en/privacy/",
+    "cookies": "Файлы cookie",
     "docs": "Док.",
     "architecture": "Архитектура",
     "note": "MIT · автор alban.pasquelin · каркас этой страницы и есть сама библиотека",

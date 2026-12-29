@@ -63,6 +63,9 @@
     "lead": "并不多，这正是重点。只需了解六件事。"
   },
   "foot": {
+    "privacy": "隐私",
+    "privacyHref": "https://www.pasquelin.com/en/privacy/",
+    "cookies": "Cookie",
     "docs": "文档",
     "architecture": "架构",
     "note": "MIT · 作者 alban.pasquelin · 本页的骨架就是这个库本身",

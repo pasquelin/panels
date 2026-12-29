@@ -63,6 +63,9 @@
     "lead": "Không nhiều, và đó chính là chủ đích. Chỉ có sáu điều cần biết."
   },
   "foot": {
+    "privacy": "Quyền riêng tư",
+    "privacyHref": "https://www.pasquelin.com/en/privacy/",
+    "cookies": "Cookie",
     "docs": "Tài liệu",
     "architecture": "Kiến trúc",
     "note": "MIT · thực hiện bởi alban.pasquelin · bộ khung của trang này chính là thư viện",

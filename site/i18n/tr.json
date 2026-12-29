@@ -63,6 +63,9 @@
     "lead": "Çok fazla değil, mesele de bu zaten. Bilinmesi gereken altı şey."
   },
   "foot": {
+    "privacy": "Gizlilik",
+    "privacyHref": "https://www.pasquelin.com/en/privacy/",
+    "cookies": "Çerezler",
     "docs": "Belgeler",
     "architecture": "Mimari",
     "note": "MIT · alban.pasquelin tarafından · bu sayfadaki iskelet kütüphanenin kendisidir",
