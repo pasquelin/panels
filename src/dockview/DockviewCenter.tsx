@@ -1,6 +1,7 @@
 import {
   DockviewDefaultTab,
   DockviewReact,
+  themeAbyss,
   type DockviewApi,
   type DockviewReadyEvent,
   type IDockviewPanel,
@@ -16,6 +17,7 @@ import {
   type FunctionComponent,
 } from 'react'
 import { cx } from '../core/cx'
+import { keepPinnedFirst, offersDrop, type IsPinned } from './drops'
 
 /**
  * What each kind of document renders, keyed by the component name a panel asks for.
@@ -46,12 +48,26 @@ export type DockviewCenterProps = {
    * project closes a tab it has already decided about.
    */
   onBeforeClose?: (panel: IDockviewPanel) => boolean | Promise<boolean>
+  /**
+   * The tabs that hold the first places: a home page, say. Such a tab cannot be dragged, has no
+   * close button, ignores Delete and the middle click, and no tab can be dropped before it.
+   * `panel.api.close()` still closes it.
+   */
+  isPinned?: (panel: IDockviewPanel) => boolean
   className?: string
 }
 
 type Guard = NonNullable<DockviewCenterProps['onBeforeClose']>
 
 const GuardContext = createContext<{ current: Guard | undefined }>({ current: undefined })
+
+const nothingPinned: IsPinned = () => false
+
+const PinnedContext = createContext<IsPinned>(nothingPinned)
+
+/** A thin line where the tab will land. Dockview's default paints half of the neighbouring tab,
+    which says which tab is under the pointer and not where the dragged one goes. */
+const THEME = { ...themeAbyss, dndTabIndicator: 'line' as const }
 
 const CLOSING_KEYS = ['Delete', 'Backspace']
 
@@ -60,18 +76,21 @@ function GuardedTab(props: IDockviewPanelHeaderProps) {
   const asking = useRef(false)
   const content = useRef<HTMLSpanElement>(null)
   const { api, containerApi } = props
+  const isPinned = useContext(PinnedContext)
+  const own = containerApi.getPanel(api.id)
+  const pinned = !!own && isPinned(own)
 
   const close = useCallback(async () => {
     const panel = containerApi.getPanel(api.id)
     // A second click while the project is still asking would put the same question twice.
-    if (!panel || asking.current) return
+    if (!panel || pinned || asking.current) return
     asking.current = true
     try {
       if ((await guard.current?.(panel)) !== false && containerApi.getPanel(api.id)) api.close()
     } finally {
       asking.current = false
     }
-  }, [api, containerApi, guard])
+  }, [api, containerApi, guard, pinned])
 
   // 🛑 Dockview closes a focused tab on these keys by itself, and `closeActionOverride` is never
   // asked. The key is taken on the way DOWN to the tab, before Dockview's own listener.
@@ -94,9 +113,28 @@ function GuardedTab(props: IDockviewPanelHeaderProps) {
     return () => document.removeEventListener('keydown', onKeyDown, true)
   }, [close])
 
+  // On the way DOWN too: Dockview gives up a drag already refused when it hears of it. Refused any
+  // later, the drag has begun and its data stays behind.
+  useEffect(() => {
+    const onDragStart = (event: DragEvent) => {
+      const tab = content.current?.closest('.dv-tab')
+      if (!tab || event.target !== tab) return
+      if (pinned) {
+        event.preventDefault()
+        return
+      }
+      // Dockview is about to copy the tab as it looks now: a tab in the background has no surface
+      // of its own, and its name would be read through whatever the copy flies over.
+      tab.classList.add('pnl-tab-lifted')
+      setTimeout(() => tab.classList.remove('pnl-tab-lifted'))
+    }
+    document.addEventListener('dragstart', onDragStart, true)
+    return () => document.removeEventListener('dragstart', onDragStart, true)
+  }, [pinned])
+
   return (
     <span ref={content} className="pnl-tab">
-      <DockviewDefaultTab {...props} closeActionOverride={() => void close()} />
+      <DockviewDefaultTab {...props} hideClose={pinned} closeActionOverride={() => void close()} />
     </span>
   )
 }
@@ -119,10 +157,12 @@ export function DockviewCenter({
   onReady,
   empty,
   onBeforeClose,
+  isPinned = nothingPinned,
   className,
 }: DockviewCenterProps) {
   const restored = useRef(false)
   const guard = useRef(onBeforeClose)
+  const pinned = useRef(isPinned)
   // Read when a change lands, not when Dockview became ready: `onReady` fires once, and the
   // callback it captured was the first render's — a project rebuilding `onLayout` with fresh
   // state was still handing changes to the stale one.
@@ -130,10 +170,14 @@ export function DockviewCenter({
   useEffect(() => {
     layoutChanged.current = onLayout
     guard.current = onBeforeClose
-  }, [onLayout, onBeforeClose])
+    pinned.current = isPinned
+  }, [onLayout, onBeforeClose, isPinned])
 
   const ready = useCallback(
     (event: DockviewReadyEvent) => {
+      event.api.onWillShowOverlay(overlay => {
+        if (!offersDrop(event.api, overlay, pinned.current)) overlay.preventDefault()
+      })
       if (layout !== undefined && !restored.current) {
         restored.current = true
         try {
@@ -149,20 +193,28 @@ export function DockviewCenter({
       // document opened by the project on `onReady` would be added and then thrown away.
       onReady?.(event.api)
 
-      event.api.onDidLayoutChange(() => layoutChanged.current?.(event.api.toJSON()))
+      event.api.onDidLayoutChange(() => {
+        keepPinnedFirst(event.api, pinned.current)
+        layoutChanged.current?.(event.api.toJSON())
+      })
     },
     [layout, onLayout, onReady],
   )
 
   return (
     <GuardContext.Provider value={guard}>
-      <DockviewReact
-        className={cx('pnl-dockview', className)}
-        components={documents}
-        defaultTabComponent={GuardedTab}
-        watermarkComponent={empty}
-        onReady={ready}
-      />
+      <PinnedContext.Provider value={isPinned}>
+        <DockviewReact
+          className={cx('pnl-dockview', className)}
+          components={documents}
+          defaultTabComponent={GuardedTab}
+          watermarkComponent={empty}
+          theme={THEME}
+          // A shift-click tears a tab off into a box over the others, which nothing announces.
+          disableFloatingGroups
+          onReady={ready}
+        />
+      </PinnedContext.Provider>
     </GuardContext.Provider>
   )
 }

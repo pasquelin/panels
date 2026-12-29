@@ -116,7 +116,7 @@ usual missing piece.
 `isLeading` `cx`
 
 ### Optional entry point
-`@pasquelin/panels/dockview` → `DockviewCenter`, for document tabs (`onBeforeClose` guards closing). Separate so its weight only
+`@pasquelin/panels/dockview` → `DockviewCenter`, for document tabs (`onBeforeClose` guards closing, `isPinned` holds the first places). Separate so its weight only
 lands on projects that want it. Requires `dockview-react` as a peer.
 
 ## Driving it from outside React
@@ -1096,6 +1096,7 @@ const DOCUMENTS = { editor: Editor }
 | `onLayout` | Called whenever the arrangement changes |
 | `onReady` | The api, for opening documents from outside |
 | `onBeforeClose` | Asked before the reader closes a tab, keyboard included. `false`, or a promise of `false` or that fails, keeps it. A tab in a popout window closes on Delete without asking |
+| `isPinned` | The tabs that hold the first places: a home page, say. No close button, no drag, no closing by key or middle click, and no tab can be dropped before one. `panel.api.close()` still closes it |
 
 ## Opening a document
 
@@ -1107,6 +1108,14 @@ const open = (name: string) => {
   api.addPanel({ id: name, component: 'editor', title: name, params: { name } })
 }
 ```
+
+## Moving a tab
+
+A landing zone is a promise: it shows only when letting go changes something. Nothing is offered,
+then, for a tab over itself, on the side of a neighbour where it already is, on the edge of its
+group when it is alone there, or where its group already stands.
+
+A line between two tabs shows the exact place. A shift-click does not tear a tab off.
 
 ## Panels never enter the centre
 
